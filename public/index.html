@@ -1,0 +1,2181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taylor Otwell’s stance on PHP, from his recent posts on X</title>
+<meta name="description" content="From PHP only to not seeing PHP as the future. 18 statements critical of PHP, 5 defending Laravel PHP, each linked to the original post on X. 19 Aug – 8 Dec 2026.">
+<meta property="og:title" content="Taylor Otwell’s stance on PHP, from his recent posts on X">
+<meta property="og:description" content="18 statements critical of PHP, 5 defending Laravel PHP, each linked to the original post.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<style>
+:root {
+  --bg: #FAF9F5;
+  --surface: #FFFFFF;
+  --surface-tint: #F3F1EB;
+  --surface-def: #F1F6F3;
+  --ink: #171614;
+  --ink-2: #4A4741;
+  --ink-3: #7A756C;
+  --rule: #E5E1D8;
+  --rule-strong: #CCC6BA;
+  --link: #1C4FA1;
+  --link-hover: #133875;
+
+  --crit: #B3262B;
+  --def: #1D7550;
+  --def-border: #C5DFD1;
+
+  --s-veryharsh: #941B20;
+  --s-harsh: #C43B35;
+  --s-pointed: #D4785E;
+  --s-mild: #C4B3A4;
+
+  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --bar-bg: rgba(250, 249, 245, 0.9);
+  --shadow-subtle: 0 1px 2px rgba(23, 22, 20, 0.04);
+}
+
+[data-theme="dark"] {
+  --bg: #121210;
+  --surface: #191916;
+  --surface-tint: #201F1B;
+  --surface-def: #141E19;
+  --ink: #EDEAE3;
+  --ink-2: #B7B2A8;
+  --ink-3: #837E75;
+  --rule: #282621;
+  --rule-strong: #3C3932;
+  --link: #7FA9F7;
+  --link-hover: #A8C4FA;
+
+  --crit: #E54D4D;
+  --def: #34B37E;
+  --def-border: #204535;
+
+  --s-veryharsh: #E5484D;
+  --s-harsh: #DF6B5F;
+  --s-pointed: #C98D74;
+  --s-mild: #7B6D63;
+
+  --bar-bg: rgba(18, 18, 16, 0.9);
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+a:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+button { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Top Utility Bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.topbar-meta {
+  font-family: var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.topbar-actions a {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+.topbar-actions a:hover { color: var(--ink); }
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+.theme-btn:hover {
+  border-color: var(--rule-strong);
+  color: var(--ink);
+  background: var(--surface-tint);
+}
+.theme-btn svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+/* Editorial Masthead */
+header.masthead {
+  padding: 48px 0 36px;
+}
+
+.subject-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 18px;
+}
+
+.av {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: block;
+  flex: none;
+  border: 1px solid var(--rule-strong);
+  background: url(data:image/jpeg;base64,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) center/cover no-repeat;
+}
+
+.subject-text {
+  font-size: 13.5px;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.subject-text strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.subject-text a {
+  color: var(--ink-3);
+}
+.subject-text a:hover { color: var(--ink); }
+
+h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.15rem, 4.6vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin: 0 0 16px;
+  text-wrap: balance;
+}
+
+.deck {
+  font-family: var(--serif);
+  font-size: clamp(1.22rem, 2.2vw, 1.52rem);
+  line-height: 1.42;
+  color: var(--ink-2);
+  margin: 0;
+  max-width: 44ch;
+}
+
+.deck em {
+  font-style: italic;
+  color: var(--def);
+}
+
+.deck .shift {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--crit);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+/* Metrics Strip */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 36px;
+}
+
+.metric {
+  padding: 22px 24px 22px 0;
+  position: relative;
+}
+
+.metric + .metric {
+  padding-left: 24px;
+  border-left: 1px solid var(--rule);
+}
+
+.metric-val {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.metric-num {
+  font-family: var(--serif);
+  font-size: clamp(2.1rem, 4vw, 2.85rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric.crit .metric-num { color: var(--crit); }
+.metric.def .metric-num { color: var(--def); }
+
+.metric-share {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.metric-label {
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+/* Data Figures */
+.figures {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 44px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.fig-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+
+.fig-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.fig-note {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+/* Severity Breakdown */
+.sev-track {
+  display: flex;
+  gap: 3px;
+  height: 12px;
+  margin-bottom: 18px;
+}
+
+.sev-seg {
+  height: 100%;
+  border-radius: 2px;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.sev-seg:first-child { border-radius: 999px 2px 2px 999px; }
+.sev-seg:last-child { border-radius: 2px 999px 999px 2px; }
+.sev-seg:hover { opacity: 0.82; transform: scaleY(1.2); }
+
+.sev-list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sev-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 6px 8px;
+  margin: 0 -8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  text-align: left;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.sev-row:hover {
+  background: var(--surface-tint);
+  color: var(--ink);
+}
+.sev-row .sev-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.sev-row .sev-count {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex: none;
+}
+.bg-veryharsh { background: var(--s-veryharsh); }
+.bg-harsh { background: var(--s-harsh); }
+.bg-pointed { background: var(--s-pointed); }
+.bg-mild { background: var(--s-mild); }
+.bg-defense { background: var(--def); }
+
+/* Daily Timeline Chart */
+.day-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding-top: 6px;
+}
+
+.dcol {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  background: transparent;
+  border: 0;
+  padding: 4px 2px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+button.dcol:hover {
+  background: var(--surface-tint);
+}
+.dcol.empty {
+  cursor: default;
+}
+
+.dcol-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  height: 18px;
+  line-height: 18px;
+  margin-bottom: 5px;
+}
+
+.dcol-stack {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 3px;
+  width: 100%;
+  max-width: 24px;
+  min-height: 88px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule-strong);
+  align-items: center;
+}
+
+.dcol-stack i {
+  display: block;
+  width: 100%;
+  height: 12px;
+  border-radius: 2.5px;
+}
+.dcol-stack i.c { background: var(--crit); }
+.dcol-stack i.d { background: var(--def); }
+
+.dcol.empty .dcol-stack::after {
+  content: "";
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--rule-strong);
+  margin-bottom: 2px;
+}
+
+.dcol-lbl {
+  margin-top: 7px;
+  text-align: center;
+  line-height: 1.25;
+  color: var(--ink-3);
+  font-size: 10.5px;
+}
+.dcol-lbl b {
+  display: block;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.dcol.empty .dcol-lbl b { color: var(--ink-3); font-weight: 400; }
+
+.dgap {
+  flex: 2.3;
+  min-width: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 2px;
+}
+.dgap-box {
+  width: 100%;
+  height: 88px;
+  margin-top: 23px;
+  border-bottom: 1px dashed var(--rule-strong);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 10.5px;
+  line-height: 1.3;
+  color: var(--ink-3);
+  text-align: center;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 6px,
+    var(--surface-tint) 6px,
+    var(--surface-tint) 7px
+  );
+  border-radius: 4px 4px 0 0;
+}
+.dgap-lbl {
+  margin-top: 7px;
+  font-size: 10.5px;
+  line-height: 1.25;
+  visibility: hidden;
+}
+
+.chart-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.legend {
+  display: flex;
+  gap: 16px;
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+/* Section Headers */
+.sec-head {
+  padding: 48px 0 22px;
+}
+
+.sec-kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin: 0 0 6px;
+}
+
+.sec-title {
+  font-family: var(--serif);
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sec-sub {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+/* Featured Excerpts */
+.highlights {
+  padding-bottom: 52px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.excerpt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.excerpt-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 24px 26px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: var(--shadow-subtle);
+}
+
+.excerpt-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.tone-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.tone-label.is-veryharsh { color: var(--s-veryharsh); }
+.tone-label.is-defense { color: var(--def); }
+
+.excerpt-date {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.excerpt-quote {
+  margin: 0;
+  flex: 1;
+}
+
+.excerpt-quote p {
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.48;
+  letter-spacing: -0.008em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.excerpt-quote p + p {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--rule);
+  font-size: 17px;
+  color: var(--ink-2);
+}
+
+.excerpt-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+  font-size: 12px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  background: var(--surface-tint);
+  padding: 2px 7px;
+  border-radius: 4px;
+  line-height: 1.5;
+}
+
+.ext-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+}
+
+.ext-link {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.ext-link:hover { color: var(--link); }
+
+.jump-link {
+  font-size: 12px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.jump-link:hover { color: var(--ink); }
+
+/* Counterpoint Defense Band */
+.defense-band {
+  margin-top: 22px;
+  background: var(--surface-def);
+  border: 1px solid var(--def-border);
+  border-radius: 10px;
+  padding: 24px 26px;
+}
+
+.defense-band-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--def-border);
+}
+
+.defense-band-head h3 {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--def);
+}
+
+.defense-band-head span {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.defense-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 28px;
+}
+
+.def-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.def-item + .def-item {
+  padding-left: 28px;
+  border-left: 1px solid var(--def-border);
+}
+
+.def-item blockquote {
+  margin: 0;
+  flex: 1;
+}
+
+.def-item blockquote p {
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 0;
+  color: var(--ink);
+}
+.def-item blockquote p + p {
+  margin-top: 10px;
+}
+
+/* Archive Controls */
+.archive-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bar-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin: 0 -32px;
+  padding: 0 32px;
+}
+
+.archive-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tabs button {
+  position: relative;
+  background: transparent;
+  border: 0;
+  padding: 15px 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+.tabs button:first-child { padding-left: 2px; }
+.tabs button:hover { color: var(--ink); }
+.tabs button span {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  margin-left: 5px;
+  color: var(--ink-3);
+}
+.tabs button[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.tabs button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: -1px;
+  height: 2px;
+  background: var(--ink);
+}
+.tabs button:first-child[aria-pressed="true"]::after { left: 0; }
+
+.bar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  flex-wrap: wrap;
+}
+
+.sev-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sev-filter.hide { display: none; }
+
+.sev-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+.sev-chip:hover {
+  color: var(--ink);
+  background: var(--surface-tint);
+}
+.sev-chip[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--surface);
+  border-color: var(--rule-strong);
+  box-shadow: var(--shadow-subtle);
+}
+
+.sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.sort-btn:hover {
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+.filter-status {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0 0;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.filter-status.show { display: flex; }
+.filter-status button {
+  background: transparent;
+  border: 0;
+  color: var(--link);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 0;
+}
+.filter-status button:hover { text-decoration: underline; }
+
+/* Editorial Two-Rail Timeline */
+.timeline {
+  padding: 12px 0 40px;
+}
+
+.day {
+  display: grid;
+  grid-template-columns: 184px minmax(0, 680px);
+  gap: 36px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.day:last-child { border-bottom: 0; }
+.day.hide { display: none; }
+
+.day-rail {
+  position: sticky;
+  top: 74px;
+  align-self: start;
+  padding-top: 4px;
+}
+
+.day-date {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 0;
+}
+
+.day-weekday {
+  font-size: 13px;
+  color: var(--ink-3);
+  margin: 3px 0 0;
+}
+
+.day-count {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  margin: 8px 0 0;
+}
+
+.day-entries {
+  min-width: 0;
+}
+
+.entry {
+  position: relative;
+  padding: 20px 0 20px 20px;
+  border-bottom: 1px solid var(--rule);
+  transition: background 0.25s ease;
+}
+
+.entry::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22px;
+  bottom: 22px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--rule-strong);
+}
+
+.entry:first-child { padding-top: 2px; }
+.entry:first-child::before { top: 4px; }
+
+.entry:last-child,
+.entry.is-last-vis {
+  padding-bottom: 2px;
+  border-bottom: 0;
+}
+.entry:last-child::before,
+.entry.is-last-vis::before { bottom: 4px; }
+.entry.is-first-vis { padding-top: 2px; }
+.entry.is-first-vis::before { top: 4px; }
+
+.entry.hide { display: none; }
+
+.entry[data-severity="veryharsh"]::before { background: var(--s-veryharsh); }
+.entry[data-severity="harsh"]::before { background: var(--s-harsh); }
+.entry[data-severity="pointed"]::before { background: var(--s-pointed); }
+.entry[data-severity="mild"]::before { background: var(--s-mild); }
+.entry[data-severity="defense"]::before { background: var(--def); }
+
+.entry:target {
+  background: var(--surface-tint);
+  padding: 16px 16px 16px 20px;
+  border-radius: 0 8px 8px 0;
+}
+.entry:target::before { top: 16px; bottom: 16px; }
+
+.entry-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  margin-bottom: 10px;
+}
+
+.entry-meta time {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.meta-sep { color: var(--rule-strong); }
+
+.replying {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.replying .h {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.entry-quote {
+  margin: 0;
+}
+
+.entry-quote p {
+  font-size: 16.5px;
+  line-height: 1.64;
+  color: var(--ink);
+  margin: 0;
+  max-width: 62ch;
+}
+
+.entry-quote p + p {
+  margin-top: 12px;
+}
+
+.entry-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+/* Disclaimer / Colophon */
+.colophon {
+  border-top: 2px solid var(--ink);
+  padding: 36px 0 56px;
+}
+
+.colophon-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.colophon h2 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  margin: 0;
+}
+
+.back-top {
+  font-size: 12.5px;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+.back-top:hover { color: var(--ink); }
+
+.colophon-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 44px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.colophon-grid li {
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--ink-2);
+}
+
+.colophon-grid strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.colophon-upd {
+  margin: 30px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .figures {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .defense-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .def-item + .def-item {
+    padding-left: 0;
+    padding-top: 20px;
+    border-left: 0;
+    border-top: 1px solid var(--def-border);
+  }
+  .day {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .day-rail {
+    position: static;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .day-count { margin: 0 0 0 auto; }
+}
+
+@media (max-width: 680px) {
+  .wrap { padding: 0 18px; }
+  .archive-bar { margin: 0 -18px; padding: 0 18px; }
+  header.masthead { padding: 32px 0 28px; }
+  .topbar { flex-wrap: wrap; gap: 10px; }
+
+  .metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .metric {
+    padding: 16px 0;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .metric + .metric {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .metric-label { margin-top: 0; text-align: right; }
+
+  .excerpt-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .excerpt-card { padding: 20px; }
+  .excerpt-quote p { font-size: 17.5px; }
+  .defense-band { padding: 20px; }
+
+  .day-chart { gap: 3px; }
+  .dgap { min-width: 58px; }
+  .dgap-box { font-size: 9.5px; }
+  .dcol-lbl { font-size: 9.5px; }
+  .dcol-lbl b { font-size: 11px; }
+
+  .bar-right { width: 100%; justify-content: space-between; padding-top: 0; padding-bottom: 10px; gap: 8px; }
+  .sev-filter { overflow-x: auto; max-width: 100%; padding-bottom: 2px; flex-wrap: nowrap; scrollbar-width: none; }
+  .sev-filter::-webkit-scrollbar { display: none; }
+
+  .colophon-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+}
+</style>
+</head>
+<body id="top">
+<div class="wrap">
+
+  <nav class="topbar" aria-label="Document information">
+    <span class="topbar-meta">Unofficial archive · 19 Aug – 8 Dec 2026</span>
+    <div class="topbar-actions">
+      <a href="#disclaimer">Disclaimer</a>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle color theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <span id="theme-label">Dark</span>
+      </button>
+    </div>
+  </nav>
+
+  <header class="masthead">
+    <div class="subject-line">
+      <span class="av" role="img" aria-label="Taylor Otwell"></span>
+      <div class="subject-text">
+        <strong>Taylor Otwell</strong> · <a href="https://x.com/taylorotwell" rel="noopener">@taylorotwell</a><br>
+        Compiled from recent public posts on X
+      </div>
+    </div>
+    <h1>Taylor Otwell’s stance on PHP</h1>
+    <p class="deck">From <em>PHP only</em> to not seeing <span class="shift">PHP as the future</span>.</p>
+  </header>
+
+  <main>
+    <section aria-label="Stance at a glance">
+      <div class="metrics">
+        <div class="metric crit">
+          <div class="metric-val">
+            <span class="metric-num">18</span>
+            <span class="metric-share">78%</span>
+          </div>
+          <div class="metric-label">Critical of PHP</div>
+        </div>
+        <div class="metric def">
+          <div class="metric-val">
+            <span class="metric-num">5</span>
+            <span class="metric-share">22%</span>
+          </div>
+          <div class="metric-label">Defend Laravel PHP</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">
+            <span class="metric-num">23</span>
+            <span class="metric-share">Aug–Dec 2026</span>
+          </div>
+          <div class="metric-label">Statements collected</div>
+        </div>
+      </div>
+
+      <div class="figures">
+        <div>
+          <div class="fig-head">
+            <h2 class="fig-title">Critical statements by severity</h2>
+            <span class="fig-note">18 total · click to filter</span>
+          </div>
+          <div class="sev-track" role="img" aria-label="Very harsh 2, harsh 4, pointed 7, mild 5">
+            <button type="button" class="sev-seg bg-veryharsh" style="flex:2" data-pick-sev="veryharsh" title="Filter: Very harsh (2)"></button>
+            <button type="button" class="sev-seg bg-harsh" style="flex:4" data-pick-sev="harsh" title="Filter: Harsh (4)"></button>
+            <button type="button" class="sev-seg bg-pointed" style="flex:7" data-pick-sev="pointed" title="Filter: Pointed (7)"></button>
+            <button type="button" class="sev-seg bg-mild" style="flex:5" data-pick-sev="mild" title="Filter: Mild (5)"></button>
+          </div>
+          <ul class="sev-list">
+            <li>
+              <button type="button" class="sev-row" data-pick-sev="veryharsh">
+                <span class="sev-name"><i class="dot bg-veryharsh"></i>Very harsh</span>
+                <span class="sev-count">2</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="sev-row" data-pick-sev="harsh">
+                <span class="sev-name"><i class="dot bg-harsh"></i>Harsh</span>
+                <span class="sev-count">4</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="sev-row" data-pick-sev="pointed">
+                <span class="sev-name"><i class="dot bg-pointed"></i>Pointed</span>
+                <span class="sev-count">7</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="sev-row" data-pick-sev="mild">
+                <span class="sev-name"><i class="dot bg-mild"></i>Mild</span>
+                <span class="sev-count">5</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="fig-head">
+            <h2 class="fig-title">Statements by day</h2>
+            <span class="fig-note">1 block = 1 statement</span>
+          </div>
+          <div class="day-chart" role="img" aria-label="Statements per day: three on 19 Aug, none collected until 30 Nov, then daily through 8 Dec">
+            <button type="button" class="dcol" data-jump-day="day-2026-08-19" title="19 Aug: 3 statements">
+              <span class="dcol-num">3</span>
+              <span class="dcol-stack"><i class="c"></i><i class="c"></i><i class="c"></i></span>
+              <span class="dcol-lbl"><b>19</b>Aug</span>
+            </button>
+            <div class="dgap" aria-hidden="true">
+              <div class="dgap-box"><span>20 Aug – 29 Nov</span><span>none collected</span></div>
+              <span class="dgap-lbl">&nbsp;<br>&nbsp;</span>
+            </div>
+            <button type="button" class="dcol" data-jump-day="day-2026-11-30" title="30 Nov: 2 statements">
+              <span class="dcol-num">2</span>
+              <span class="dcol-stack"><i class="c"></i><i class="d"></i></span>
+              <span class="dcol-lbl"><b>30</b>Nov</span>
+            </button>
+            <button type="button" class="dcol" data-jump-day="day-2026-12-01" title="1 Dec: 3 statements">
+              <span class="dcol-num">3</span>
+              <span class="dcol-stack"><i class="c"></i><i class="c"></i><i class="d"></i></span>
+              <span class="dcol-lbl"><b>1</b>Dec</span>
+            </button>
+            <button type="button" class="dcol" data-jump-day="day-2026-12-02" title="2 Dec: 5 statements">
+              <span class="dcol-num">5</span>
+              <span class="dcol-stack"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="d"></i></span>
+              <span class="dcol-lbl"><b>2</b>Dec</span>
+            </button>
+            <button type="button" class="dcol" data-jump-day="day-2026-12-03" title="3 Dec: 3 statements">
+              <span class="dcol-num">3</span>
+              <span class="dcol-stack"><i class="c"></i><i class="c"></i><i class="d"></i></span>
+              <span class="dcol-lbl"><b>3</b>Dec</span>
+            </button>
+            <button type="button" class="dcol" data-jump-day="day-2026-12-04" title="4 Dec: 3 statements">
+              <span class="dcol-num">3</span>
+              <span class="dcol-stack"><i class="c"></i><i class="c"></i><i class="c"></i></span>
+              <span class="dcol-lbl"><b>4</b>Dec</span>
+            </button>
+            <div class="dcol empty" title="5 Dec: 0 statements">
+              <span class="dcol-num"></span>
+              <span class="dcol-stack"></span>
+              <span class="dcol-lbl"><b>5</b>Dec</span>
+            </div>
+            <button type="button" class="dcol" data-jump-day="day-2026-12-06" title="6 Dec: 1 statement">
+              <span class="dcol-num">1</span>
+              <span class="dcol-stack"><i class="c"></i></span>
+              <span class="dcol-lbl"><b>6</b>Dec</span>
+            </button>
+            <div class="dcol empty" title="7 Dec: 0 statements">
+              <span class="dcol-num"></span>
+              <span class="dcol-stack"></span>
+              <span class="dcol-lbl"><b>7</b>Dec</span>
+            </div>
+            <button type="button" class="dcol" data-jump-day="day-2026-12-08" title="8 Dec: 3 statements">
+              <span class="dcol-num">3</span>
+              <span class="dcol-stack"><i class="c"></i><i class="c"></i><i class="d"></i></span>
+              <span class="dcol-lbl"><b>8</b>Dec</span>
+            </button>
+          </div>
+          <div class="chart-foot">
+            <div class="legend">
+              <span><i class="bg-veryharsh" style="background:var(--crit)"></i>Critical</span>
+              <span><i class="bg-defense"></i>Defense</span>
+            </div>
+            <span>Click a day to jump below</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="highlights" aria-labelledby="hl-heading">
+      <div class="sec-head">
+        <p class="sec-kicker">Key excerpts</p>
+        <h2 class="sec-title" id="hl-heading">Harshest quotes <span class="sec-sub">4 selected critical statements</span></h2>
+      </div>
+
+      <div class="excerpt-grid">
+        <article class="excerpt-card">
+          <div class="excerpt-top">
+            <span class="tone-label is-veryharsh"><i class="dot bg-veryharsh"></i>Very harsh</span>
+            <time class="excerpt-date" datetime="2026-12-03T20:49:59.000Z">3 Dec 2026</time>
+          </div>
+          <blockquote class="excerpt-quote">
+            <p>Even if PHP (and I still love PHP!) were as fast as Rust, it&#x27;s broadly not taken seriously as a tech stack choice by the industry, and that will not change.</p>
+          </blockquote>
+          <div class="excerpt-foot">
+            <div class="tags"><span class="tag">excerpt</span></div>
+            <div class="ext-links">
+              <a class="jump-link" href="#p2128592605017788715">In timeline ↓</a>
+              <a class="ext-link" href="https://x.com/taylorotwell/status/2128592605017788715" rel="noopener">View on X ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="excerpt-card">
+          <div class="excerpt-top">
+            <span class="tone-label is-veryharsh"><i class="dot bg-veryharsh"></i>Very harsh</span>
+            <time class="excerpt-date" datetime="2026-12-04T01:33:51.000Z">4 Dec 2026</time>
+          </div>
+          <blockquote class="excerpt-quote">
+            <p>I don&#x27;t think PHP was broadly taken seriously back then, but there is lots of it in the world, and migrating was hard and painful. Now, I think there will be even less of it in the future because developers writing other languages is not hard, and migrating apps is not particularly hard either.</p>
+            <p>The PHP point is something that&#x27;s been discussed for the last 2 years internally.</p>
+          </blockquote>
+          <div class="excerpt-foot">
+            <div class="tags"><span class="tag">excerpt</span></div>
+            <div class="ext-links">
+              <a class="jump-link" href="#p2128664044513198265">In timeline ↓</a>
+              <a class="ext-link" href="https://x.com/taylorotwell/status/2128664044513198265" rel="noopener">View on X ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="excerpt-card">
+          <div class="excerpt-top">
+            <span class="tone-label"><i class="dot bg-pointed"></i>Pointed</span>
+            <time class="excerpt-date" datetime="2026-12-01T18:35:13.000Z">1 Dec 2026</time>
+          </div>
+          <blockquote class="excerpt-quote">
+            <p>how many ambitious, new projects in 2027 and beyond are going to choose PHP?</p>
+            <p>the most ambitious projects of tomorrow chose other stacks</p>
+          </blockquote>
+          <div class="excerpt-foot">
+            <div class="tags"><span class="tag">Letter</span><span class="tag">excerpt</span></div>
+            <div class="ext-links">
+              <a class="jump-link" href="#p2127833915755000011">In timeline ↓</a>
+              <a class="ext-link" href="https://x.com/taylorotwell/status/2127833915755000011" rel="noopener">View on X ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="excerpt-card">
+          <div class="excerpt-top">
+            <span class="tone-label"><i class="dot bg-harsh"></i>Harsh</span>
+            <time class="excerpt-date" datetime="2026-12-02T07:50:40.000Z">2 Dec 2026</time>
+          </div>
+          <blockquote class="excerpt-quote">
+            <p>At re:Invent asking people their tech stack and when they say JavaScript I say “damn yeah I used to be on legacy tech too”</p>
+          </blockquote>
+          <div class="excerpt-foot">
+            <div class="tags"><span class="tag">Joke</span><span class="tag">PHP implied</span></div>
+            <div class="ext-links">
+              <a class="jump-link" href="#p2128034097553682525">In timeline ↓</a>
+              <a class="ext-link" href="https://x.com/taylorotwell/status/2128034097553682525" rel="noopener">View on X ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="defense-band">
+        <div class="defense-band-head">
+          <h3>Defending Laravel PHP</h3>
+          <span>Counterpoint excerpts</span>
+        </div>
+        <div class="defense-grid">
+          <article class="def-item">
+            <div class="excerpt-top">
+              <span class="tone-label is-defense"><i class="dot bg-defense"></i>Defends Laravel PHP</span>
+              <time class="excerpt-date" datetime="2026-12-01T18:35:13.000Z">1 Dec 2026</time>
+            </div>
+            <blockquote>
+              <p>Laravel PHP is not going anywhere, and it is not entering maintenance mode.</p>
+              <p>I remain as proud of and committed to Laravel PHP today as I was on day one.</p>
+            </blockquote>
+            <div class="excerpt-foot">
+              <div class="tags"><span class="tag">Letter</span><span class="tag">excerpt</span></div>
+              <div class="ext-links">
+                <a class="jump-link" href="#p2127833915755000011-defense">In timeline ↓</a>
+                <a class="ext-link" href="https://x.com/taylorotwell/status/2127833915755000011" rel="noopener">View on X ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="def-item">
+            <div class="excerpt-top">
+              <span class="tone-label is-defense"><i class="dot bg-defense"></i>Defends Laravel PHP</span>
+              <time class="excerpt-date" datetime="2026-12-03T20:49:59.000Z">3 Dec 2026</time>
+            </div>
+            <blockquote>
+              <p>(and I still love PHP!)</p>
+            </blockquote>
+            <div class="excerpt-foot">
+              <div class="tags"><span class="tag">excerpt</span></div>
+              <div class="ext-links">
+                <a class="jump-link" href="#p2128592605017788715-love">In timeline ↓</a>
+                <a class="ext-link" href="https://x.com/taylorotwell/status/2128592605017788715" rel="noopener">View on X ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="archive" aria-labelledby="all-heading">
+      <div class="sec-head">
+        <p class="sec-kicker">Full record</p>
+        <h2 class="sec-title" id="all-heading">All statements <span class="sec-sub" id="order-sub">Newest first · Europe/Rome times</span></h2>
+      </div>
+
+      <div class="archive-bar">
+        <div class="archive-bar-inner">
+          <div class="tabs" role="group" aria-label="Filter by stance">
+            <button type="button" data-f="all" aria-pressed="true">All<span>23</span></button>
+            <button type="button" data-f="critical" aria-pressed="false">Critical<span>18</span></button>
+            <button type="button" data-f="defense" aria-pressed="false">Defense<span>5</span></button>
+          </div>
+          <div class="bar-right">
+            <div class="sev-filter" id="sev-filter" role="group" aria-label="Filter by severity">
+              <button type="button" class="sev-chip" data-s="all" aria-pressed="true">All tones</button>
+              <button type="button" class="sev-chip" data-s="veryharsh" aria-pressed="false"><i class="dot bg-veryharsh"></i>Very harsh</button>
+              <button type="button" class="sev-chip" data-s="harsh" aria-pressed="false"><i class="dot bg-harsh"></i>Harsh</button>
+              <button type="button" class="sev-chip" data-s="pointed" aria-pressed="false"><i class="dot bg-pointed"></i>Pointed</button>
+              <button type="button" class="sev-chip" data-s="mild" aria-pressed="false"><i class="dot bg-mild"></i>Mild</button>
+            </div>
+            <button type="button" class="sort-btn" id="sort-toggle" aria-label="Toggle chronological order">
+              <span id="sort-label">↓ Newest first</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-status" id="filter-status" aria-live="polite">
+        <span id="filter-summary"></span>
+        <button type="button" id="filter-reset">Reset filters</button>
+      </div>
+
+      <div class="timeline" id="tl">
+
+        <section class="day" id="day-2026-12-08">
+          <div class="day-rail">
+            <h3 class="day-date">8 Dec 2026</h3>
+            <p class="day-weekday">Tuesday</p>
+            <p class="day-count" data-day-count>3 statements</p>
+          </div>
+          <div class="day-entries">
+            <article class="entry" data-stance="critical" data-severity="pointed" id="p2130413393228312614">
+              <div class="entry-meta">
+                <span class="tone-label"><i class="dot bg-pointed"></i>Pointed</span>
+                <span class="meta-sep">·</span>
+                <time datetime="2026-12-08T21:25:08.000Z">22:25</time>
+                <span class="meta-sep">·</span>
+                <span class="replying">Replying to <span class="h">@feddiwhip</span></span>
+              </div>
+              <blockquote class="entry-quote">
+                <p>It&#x27;s not important what *my* vision is about PHP the language. Do you believe that elephc will make the biggest, brightest companies of tomorrow choose PHP over something else?</p>
+              </blockquote>
+              <div class="entry-foot">
+                <div class="tags"></div>
+                <a class="ext-link" href="https://x.com/taylorotwell/status/2130413393228312614" rel="noopener">View on X ↗</a>
+              </div>
+            </article>
+
+            <article class="entry" data-stance="defense" data-severity="defense" id="p2130405464689033394">
+              <div class="entry-meta">
+                <span class="tone-label is-defense"><i class="dot bg-defense"></i>Defends Laravel PHP</span>
+                <span class="meta-sep">·</span>
+                <time datetime="2026-12-08T20:53:38.000Z">21:53</time>
+                <span class="meta-sep">·</span>
+                <span class="replying">Replying to <span class="h">@PierpaoloW</span> <span class="h">@simonhamp</span></span>
+              </div>
+              <blockquote class="entry-quote">
+                <p>I just released a new version of Laravel PHP this morning after manually reviewing PRs by hand for over an hour lol</p>
+              </blockquote>
+              <div class="entry-foot">
+                <div class="tags"></div>
+                <a class="ext-link" href="https://x.com/taylorotwell/status/2130405464689033394" rel="noopener">View on X ↗</a>
+              </div>
+            </article>
+
+            <article class="entry" data-stance="critical" data-severity="pointed" id="p2130285164559503526">
+              <div class="entry-meta">
+                <span class="tone-label"><i class="dot bg-pointed"></i>Pointed</span>
+                <span class="meta-sep">·</span>
+                <time datetime="2026-12-08T12:55:36.000Z">13:55</time>
+                <span class="meta-sep">·</span>
+                <span class="replying">Replying to <span class="h">@Jasper___D</span> <span class="h">@ihxnnxs</span></span>
+              </div>
+              <blockquote class="entry-quote">
+                <p>Laravel Rust and Go are not only about speed they are about languages that have a bright future.</p>
+              </blockquote>
+              <div class="entry-foot">
+                <div class="tags"><span class="tag">excerpt</span><span class="tag">PHP implied</span></div>
+                <a class="ext-link" href="https://x.com/taylorotwell/status/2130285164559503526" rel="noopener">View on X ↗</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="day" id="day-2026-12-06">
+          <div class="day-rail">
+            <h3 class="day-date">6 Dec 2026</h3>
+            <p class="day-weekday">Sunday</p>
+            <p class="day-count" data-day-count>1 statement</p>
+          </div>
+          <div class="day-entries">
+            <article class="entry" data-stance="critical" data-severity="harsh" id="p2129608868388872301">
+              <div class="entry-meta">
+                <span class="tone-label"><i class="dot bg-harsh"></i>Harsh</span>
+                <span class="meta-sep">·</span>
+                <time datetime="2026-12-06T16:08:15.000Z">17:08</time>
+              </div>
+              <blockquote class="entry-quote">
+                <p>Laravel went from &quot;legacy tech with an awesome community&quot; to the best full-stack framework in the agent era (with an awesome community) overnight.</p>
+              </blockquote>
+              <div class="entry-foot">
+                <div class="tags"><span class="tag">PHP implied</span></div>
+                <a class="ext-link" href="https://x.com/taylorotwell/status/2129608868388872301" rel="noopener">View on X ↗</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="day" id="day-2026-12-04">
+          <div class="day-rail">
+            <h3 class="day-date">4 Dec 2026</h3>
+            <p class="day-weekday">Friday</p>
+            <p class="day-count" data-day-count>3 statements</p>
+          </div>
+          <div class="day-entries">
+            <article class="entry" data-stance="critical" data-severity="veryharsh" id="p2128664044513198265">
+              <div class="entry-meta">
+                <span class="tone-label is-veryharsh"><i class="dot bg-veryharsh"></i>Very harsh</span>
+                <span class="meta-sep">·</span>
+                <time datetime="2026-12-04T01:33:51.000Z">02:33</time>
+                <span class="meta-sep">·</span>
+                <span class="replying">Replying to <span class="h">@coderabbi</span> <span class="h">@Guikingone</span></span>
+              </div>
+              <blockquote class="entry-quote">
+                <p>I don&#x27;t think PHP was broadly taken seriously back then, but there is lots of it in the world, and migrating was hard and painful. Now, I think there will be even less of it in the future because developers writing other languages is not hard, and migrating apps is not particularly hard either.</p>
+                <p>The PHP point is something that&#x27;s been discussed for the last 2 years internally.</p>
+              </blockquote>
+              <div class="entry-foot">
+                <div class="tags"><span class="tag">excerpt</span></div>
+                <a class="ext-link" href="https://x.com/taylorotwell/status/2128664044513198265" rel="noopener">View on X ↗</a>
+              </div>
+            </article>
+
+            <article class="entry" data-stance="critical" data-severity="pointed" id="p2128644908227666307">
+              <div class="entry-meta">
+                <span class="tone-label"><i class="dot bg-pointed"></i>Pointed</span>
+                <span class="meta-sep">·</span>
+                <time datetime="2026-12-04T00:17:49.000Z">01:17</time>
+              </div>
+              <blockquote class="entry-quote">
+                <p>usually job change or to work in languages with better career options</p>
+              </blockquote>
+              <div class="entry-foot">
+                <div class="tags"><span class="tag">excerpt</span><span class="tag">PHP implied</span></div>
+                <a class="ext-link" href="https://x.com/taylorotwell/status/2128644908227666307" rel="noopener">View on X ↗</a>
+              </div>
+            </article>
+
+            <article class="entry" data-stance="critical" data-severity="harsh" id="p2128635308489216034">
+              <div class="entry-meta">
+                <span class="tone-label"><i class="dot bg-harsh"></i>Harsh</span>
+                <span class="meta-sep">·</span>
+                <time datetime="2026-12-03T23:39:40.000Z">00:39</time>
+                <span class="meta-sep">·</span>
+                <span class="replying">Replying to <span class="h">@coderabbi</span> <span class="h">@Guikingone</span></span>
+              </div>
+              <blockquote class="entry-quote">
+                <p>No because humans wrote code then and migrations to more powerful and thriving languages was slow and painful and expensive</p>
+              </blockquote>
+              <div class="entry-foot">
+                <div class="tags"><span class="tag">PHP implied</span></div>
+                <a class="ext-link" href="https://x.com/taylorotwell/status/2128635308489216034" rel="noopener">View on X ↗</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="day" id="day-2026-12-03">
+          <div class="day-rail">
+            <h3 class="day-date">3 Dec 2026</h3>
+            <p class="day-weekday">Thursday</p>
+            <p class="day-count" data-day-count>3 statements</p>
+          </div>
+          <div class="day-entries">
+            <article class="entry" data-stance="critical" data-severity="pointed" id="p2128614603395658078">
+              <div class="entry-meta">
+                <span class="tone-label"><i class="dot bg-pointed"></i>Pointed</span>
+                <span class="meta-sep">·</span>
+                <time datetime="2026-12-03T22:17:23.000Z">23:17</time>
+                <span class="meta-sep">·</span>
+                <span class="replying">Replying to <span class="h">@mohssine_dev</span> <span class="h">@Guikingone</span></span>
+              </div>
+              <blockquote class="entry-quote">
+                <p>Laravel needs to be able to serve the builders of the future not just the past</p>
+              </blockquote>
+              <div class="entry-foot">
+                <div class="tags"></div>
+                <a class="ext-link" href="https://x.com/taylorotwell/status/2128614603395658078" rel="noopener">View on X ↗</a>
+              </div>
+            </article>
+
+            <article class="entry" data-stance="critical" data-severity="veryharsh" id="p2128592605017788715">
+              <div class="entry-meta">
+                <span class="tone-label is-veryharsh"><i class="dot bg-veryharsh"></i>Very harsh</span>
+                <span class="meta-sep">·</span>
+                <time datetime="2026-12-03T20:49:59.000Z">21:49</time>
+                <span class="meta-sep">·</span>
+                <span class="replying">Replying to <span class="h">@Guikingone</span></span>
+              </div>
+              <blockquote class="entry-quote">
+                <p>Even if PHP (and I still love PHP!) were as fast as Rust, it&#x27;s broadly not taken seriously as a tech stack choice by the industry, and that will not change.</p>
+              </blockquote>
+              <div class="entry-foot">
+                <div class="tags"><span class="tag">excerpt</span></div>
+                <a class="ext-link" href="https://x.com/taylorotwell/status/2128592605017788715" rel="noopener">View on X ↗</a>
+              </div>
+            </article>
+
+            <article class="entry" data-stance="defense" data-severity="defense" id="p2128592605017788715-love">
+              <div class="entry-meta">
+                <span class="tone-label is-defense"><i class="dot bg-defense"></i>Defends Laravel PHP</span>
+                <span class="meta-sep">·</span>
+                <time datetime="2026-12-03T20:49:59.000Z">21:49</time>
+                <span class="meta-sep">·</span>
+                <span class="replying">Replying to <span class="h">@Guikingone</span></span>
+              </div>
+              <blockquote class="entry-quote">
+                <p>(and I still love PHP!)</p>
+              </blockquote>
+              <div class="entry-foot">
+                <div class="tags"><span class="tag">excerpt</span></div>
+                <a class="ext-link" href="https://x.com/taylorotwell/status/2128592605017788715" rel="noopener">View on X ↗</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="day" id="day-2026-12-02">
+          <div class="day-rail">
+            <h3 class="day-date">2 Dec 2026</h3>
+            <p class="day-weekday">Wednesday</p>
+            <p class="day-count" data-day-count>5 statements</p>
+          </div>
+          <div class="day-entries">
+            <article class="entry" data-stance="defense" data-severity="defense" id="p2128200493092737516">
+              <div class="entry-meta">
+                <span class="tone-label is-defense"><i class="dot bg-defense"></i>Defends Laravel PHP</span>
+                <span class="meta-sep">·</span>
+                <time datetime="2026-12-02T18:51:52.000Z">19:51</time>
+              </div>
+              <blockquote class="entry-quote">
+                <p>I&#x27;m still maintaining Laravel PHP in the traditional way I always have (first thing every morning).</p>
+              </blockquote>
+              <div class="entry-foot">
+                <div class="tags"><span class="tag">excerpt</span></div>
+                <a class="ext-link" href="https://x.com/taylorotwell/status/2128200493092737516" rel="noopener">View on X ↗</a>
+              </div>
+            </article>
+
+            <article class="entry" data-stance="critical" data-severity="pointed" id="p2128190652580352275">
+              <div class="entry-meta">
+                <span class="tone-label"><i class="dot bg-pointed"></i>Pointed</span>
+                <span class="meta-sep">·</span>
+                <time datetime="2026-12-02T18:12:46.000Z">19:12</time>
+              </div>
+              <blockquote class="entry-quote">
+                <p>in languages that are broadly taken seriously by software engineering as a profession</p>
+              </blockquote>
+              <div class="entry-foot">
+                <div class="tags"><span class="tag">excerpt</span><span class="tag">PHP implied</span></div>
+                <a class="ext-link" href="https://x.com/taylorotwell/status/2128190652580352275" rel="noopener">View on X ↗</a>
+              </div>
+            </article>
+
+            <article class="entry" data-stance="critical" data-severity="harsh" id="p2128122267142066681">
+              <div class="entry-meta">
+                <span class="tone-label"><i class="dot bg-harsh"></i>Harsh</span>
+                <span class="meta-sep">·</span>
+                <time datetime="2026-12-02T13:41:01.000Z">14:41</time>
+              </div>
+              <blockquote class="entry-quote">
+                <p>For those struggling with the news and feeling like PHP alone was enough: imagine running a text editor company when AI arrived.</p>
+                <p>I want to bring Laravel to languages with the wind at their backs.</p>
+              </blockquote>
+              <div class="entry-foot">
+                <div class="tags"><span class="tag">excerpt</span></div>
+                <a class="ext-link" href="https://x.com/taylorotwell/status/2128122267142066681" rel="noopener">View on X ↗</a>
+              </div>
+            </article>
+
+            <article class="entry" data-stance="critical" data-severity="harsh" id="p2128034097553682525">
+              <div class="entry-meta">
+                <span class="tone-label"><i class="dot bg-harsh"></i>Harsh</span>
+                <span class="meta-sep">·</span>
+                <time datetime="2026-12-02T07:50:40.000Z">08:50</time>
+              </div>
+              <blockquote class="entry-quote">
+                <p>At re:Invent asking people their tech stack and when they say JavaScript I say “damn yeah I used to be on legacy tech too”</p>
+              </blockquote>
+              <div class="entry-foot">
+                <div class="tags"><span class="tag">Joke</span><span class="tag">PHP implied</span></div>
+                <a class="ext-link" href="https://x.com/taylorotwell/status/2128034097553682525" rel="noopener">View on X ↗</a>
+              </div>
+            </article>
+
+            <article class="entry" data-stance="critical" data-severity="mild" id="p2127925399946752140">
+              <div class="entry-meta">
+                <span class="tone-label"><i class="dot bg-mild"></i>Mild</span>
+                <span class="meta-sep">·</span>
+                <time datetime="2026-12-02T00:38:44.000Z">01:38</time>
+                <span class="meta-sep">·</span>
+                <span class="replying">Replying to <span class="h">@d3layd</span></span>
+              </div>
+              <blockquote class="entry-quote">
+                <p>you&#x27;re right we should have stayed php forever haha</p>
+              </blockquote>
+              <div class="entry-foot">
+                <div class="tags"></div>
+                <a class="ext-link" href="https://x.com/taylorotwell/status/2127925399946752140" rel="noopener">View on X ↗</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="day" id="day-2026-12-01">
+          <div class="day-rail">
+            <h3 class="day-date">1 Dec 2026</h3>
+            <p class="day-weekday">Tuesday</p>
+            <p class="day-count" data-day-count>3 statements</p>
+          </div>
+          <div class="day-entries">
+            <article class="entry" data-stance="critical" data-severity="mild" id="p2127856405428466158">
+              <div class="entry-meta">
+                <span class="tone-label"><i class="dot bg-mild"></i>Mild</span>
+                <span class="meta-sep">·</span>
+                <time datetime="2026-12-01T20:04:35.000Z">21:04</time>
+              </div>
+              <blockquote class="entry-quote">
+                <p>They told me Rust was ugly.<br><br>Brother, I&#x27;ve been doing PHP. Let me cook.</p>
+              </blockquote>
+              <div class="entry-foot">
+                <div class="tags"></div>
+                <a class="ext-link" href="https://x.com/taylorotwell/status/2127856405428466158" rel="noopener">View on X ↗</a>
+              </div>
+            </article>
+
+            <article class="entry" data-stance="critical" data-severity="pointed" id="p2127833915755000011">
+              <div class="entry-meta">
+                <span class="tone-label"><i class="dot bg-pointed"></i>Pointed</span>
+                <span class="meta-sep">·</span>
+                <time datetime="2026-12-01T18:35:13.000Z">19:35</time>
+              </div>
+              <blockquote class="entry-quote">
+                <p>how many ambitious, new projects in 2027 and beyond are going to choose PHP?</p>
+                <p>the most ambitious projects of tomorrow chose other stacks</p>
+              </blockquote>
+              <div class="entry-foot">
+                <div class="tags"><span class="tag">Letter</span><span class="tag">excerpt</span></div>
+                <a class="ext-link" href="https://x.com/taylorotwell/status/2127833915755000011" rel="noopener">View on X ↗</a>
+              </div>
+            </article>
+
+            <article class="entry" data-stance="defense" data-severity="defense" id="p2127833915755000011-defense">
+              <div class="entry-meta">
+                <span class="tone-label is-defense"><i class="dot bg-defense"></i>Defends Laravel PHP</span>
+                <span class="meta-sep">·</span>
+                <time datetime="2026-12-01T18:35:13.000Z">19:35</time>
+              </div>
+              <blockquote class="entry-quote">
+                <p>Laravel PHP is not going anywhere, and it is not entering maintenance mode.</p>
+                <p>I remain as proud of and committed to Laravel PHP today as I was on day one.</p>
+              </blockquote>
+              <div class="entry-foot">
+                <div class="tags"><span class="tag">Letter</span><span class="tag">excerpt</span></div>
+                <a class="ext-link" href="https://x.com/taylorotwell/status/2127833915755000011" rel="noopener">View on X ↗</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="day" id="day-2026-11-30">
+          <div class="day-rail">
+            <h3 class="day-date">30 Nov 2026</h3>
+            <p class="day-weekday">Monday</p>
+            <p class="day-count" data-day-count>2 statements</p>
+          </div>
+          <div class="day-entries">
+            <article class="entry" data-stance="defense" data-severity="defense" id="p2127510754870063266">
+              <div class="entry-meta">
+                <span class="tone-label is-defense"><i class="dot bg-defense"></i>Defends Laravel PHP</span>
+                <span class="meta-sep">·</span>
+                <time datetime="2026-11-30T21:11:05.000Z">22:11</time>
+              </div>
+              <blockquote class="entry-quote">
+                <p>There are significant releases this week for Laravel PHP.</p>
+                <p>Never doom!</p>
+                <p>Laravel forever.</p>
+              </blockquote>
+              <div class="entry-foot">
+                <div class="tags"><span class="tag">excerpt</span></div>
+                <a class="ext-link" href="https://x.com/taylorotwell/status/2127510754870063266" rel="noopener">View on X ↗</a>
+              </div>
+            </article>
+
+            <article class="entry" data-stance="critical" data-severity="mild" id="p2127469281327849819">
+              <div class="entry-meta">
+                <span class="tone-label"><i class="dot bg-mild"></i>Mild</span>
+                <span class="meta-sep">·</span>
+                <time datetime="2026-11-30T18:26:17.000Z">19:26</time>
+              </div>
+              <blockquote class="entry-quote">
+                <p>Brother, that is so over like more over than you can imagine.</p>
+              </blockquote>
+              <div class="entry-foot">
+                <div class="tags"><span class="tag">excerpt</span></div>
+                <a class="ext-link" href="https://x.com/taylorotwell/status/2127469281327849819" rel="noopener">View on X ↗</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="day" id="day-2026-08-19">
+          <div class="day-rail">
+            <h3 class="day-date">19 Aug 2026</h3>
+            <p class="day-weekday">Wednesday</p>
+            <p class="day-count" data-day-count>3 statements</p>
+          </div>
+          <div class="day-entries">
+            <article class="entry" data-stance="critical" data-severity="mild" id="p2090037440111063178">
+              <div class="entry-meta">
+                <span class="tone-label"><i class="dot bg-mild"></i>Mild</span>
+                <span class="meta-sep">·</span>
+                <time datetime="2026-08-19T11:25:31.000Z">13:25</time>
+                <span class="meta-sep">·</span>
+                <span class="replying">Replying to <span class="h">@SarahSavagePHP</span></span>
+              </div>
+              <blockquote class="entry-quote">
+                <p>Primarily mean language in becoming less relevant over time. You don’t need to know PHP to try Laravel anymore. Or Ruby to try Rails, etc.</p>
+              </blockquote>
+              <div class="entry-foot">
+                <div class="tags"></div>
+                <a class="ext-link" href="https://x.com/taylorotwell/status/2090037440111063178" rel="noopener">View on X ↗</a>
+              </div>
+            </article>
+
+            <article class="entry" data-stance="critical" data-severity="mild" id="p2090026218968006988">
+              <div class="entry-meta">
+                <span class="tone-label"><i class="dot bg-mild"></i>Mild</span>
+                <span class="meta-sep">·</span>
+                <time datetime="2026-08-19T10:40:56.000Z">12:40</time>
+                <span class="meta-sep">·</span>
+                <span class="replying">Replying to <span class="h">@stuartbrameld</span></span>
+              </div>
+              <blockquote class="entry-quote">
+                <p>Exactly - language becoming less relevant every day</p>
+              </blockquote>
+              <div class="entry-foot">
+                <div class="tags"></div>
+                <a class="ext-link" href="https://x.com/taylorotwell/status/2090026218968006988" rel="noopener">View on X ↗</a>
+              </div>
+            </article>
+
+            <article class="entry" data-stance="critical" data-severity="pointed" id="p2089903377513631815">
+              <div class="entry-meta">
+                <span class="tone-label"><i class="dot bg-pointed"></i>Pointed</span>
+                <span class="meta-sep">·</span>
+                <time datetime="2026-08-19T02:32:48.000Z">04:32</time>
+              </div>
+              <blockquote class="entry-quote">
+                <p>PHP is an implementation detail of Laravel</p>
+              </blockquote>
+              <div class="entry-foot">
+                <div class="tags"></div>
+                <a class="ext-link" href="https://x.com/taylorotwell/status/2089903377513631815" rel="noopener">View on X ↗</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon" id="disclaimer">
+    <div class="colophon-head">
+      <h2>Methodology &amp; disclaimer</h2>
+      <a class="back-top" href="#top">Back to top ↑</a>
+    </div>
+    <ul class="colophon-grid">
+      <li>
+        <strong>Unofficial</strong>
+        A reader-made compilation of public posts by <a href="https://x.com/taylorotwell" rel="noopener">@taylorotwell</a>. Not affiliated with or endorsed by Taylor Otwell, Laravel or X.
+      </li>
+      <li>
+        <strong>Verbatim quotes</strong>
+        Quotes are copied from the original posts (long posts and the 1 Dec letter checked against their full text). “excerpt” = cut from a longer post; “…” = text left out; trailing emoji omitted. Every entry links to the original.
+      </li>
+      <li>
+        <strong>A selection</strong>
+        Posts and replies since 1 Aug 2026 were reviewed and the statements about PHP kept. This is not every post he has made. Reply context is in the original thread. Times are Europe/Rome.
+      </li>
+      <li>
+        <strong>Editorial reading</strong>
+        “Critical”, “Defense”, the severity levels and “PHP implied” (PHP not named in the post) are the compiler’s judgements, not a score and not Taylor’s own labels. Counts only tally the statements shown here.
+      </li>
+    </ul>
+    <p class="colophon-upd">Last updated 2026-12-09 · checked for new posts until 2026-12-09 09:55 Europe/Rome.</p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var stance = 'all';
+  var severity = 'all';
+  var asc = false;
+
+  var tl = document.getElementById('tl');
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tabs button'));
+  var sevFilter = document.getElementById('sev-filter');
+  var sevBtns = Array.prototype.slice.call(document.querySelectorAll('.sev-chip'));
+  var sortBtn = document.getElementById('sort-toggle');
+  var sortLabel = document.getElementById('sort-label');
+  var orderSub = document.getElementById('order-sub');
+  var filterStatus = document.getElementById('filter-status');
+  var filterSummary = document.getElementById('filter-summary');
+  var filterReset = document.getElementById('filter-reset');
+  var entries = Array.prototype.slice.call(document.querySelectorAll('#tl .entry'));
+  var days = Array.prototype.slice.call(document.querySelectorAll('#tl .day'));
+  days.forEach(function (day) {
+    day._origEntries = Array.prototype.slice.call(day.querySelectorAll('.day-entries .entry'));
+  });
+
+  function applyFilters() {
+    var shown = 0;
+
+    tabBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.f === stance));
+    });
+
+    sevFilter.classList.toggle('hide', stance === 'defense');
+    sevBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.s === severity));
+    });
+
+    entries.forEach(function (el) {
+      var matchStance = stance === 'all' || el.dataset.stance === stance;
+      var matchSev = severity === 'all' || el.dataset.severity === severity;
+      var visible = matchStance && matchSev;
+      el.classList.toggle('hide', !visible);
+      if (visible) shown++;
+    });
+
+    days.forEach(function (day) {
+      var vis = Array.prototype.slice.call(day.querySelectorAll('.entry:not(.hide)'));
+      var count = vis.length;
+      day.classList.toggle('hide', count === 0);
+      day.querySelectorAll('.entry').forEach(function (e) {
+        e.classList.remove('is-first-vis', 'is-last-vis');
+      });
+      if (count > 0) {
+        vis[0].classList.add('is-first-vis');
+        vis[count - 1].classList.add('is-last-vis');
+      }
+      var counter = day.querySelector('[data-day-count]');
+      if (counter) {
+        counter.textContent = count + (count === 1 ? ' statement' : ' statements');
+      }
+    });
+
+    var isFiltered = stance !== 'all' || severity !== 'all';
+    filterStatus.classList.toggle('show', isFiltered);
+    if (isFiltered) {
+      filterSummary.textContent = 'Showing ' + shown + ' of ' + entries.length + ' statements';
+    }
+  }
+
+  function applyOrder() {
+    var orderedDays = asc ? days.slice().reverse() : days.slice();
+    orderedDays.forEach(function (day) {
+      tl.appendChild(day);
+      var container = day.querySelector('.day-entries');
+      var list = asc ? day._origEntries.slice().reverse() : day._origEntries.slice();
+      list.forEach(function (e) { container.appendChild(e); });
+    });
+    applyFilters();
+    sortLabel.textContent = asc ? '↑ Oldest first' : '↓ Newest first';
+    orderSub.textContent = (asc ? 'Chronological (oldest first)' : 'Newest first') + ' · Europe/Rome times';
+  }
+
+  tabBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      stance = btn.dataset.f;
+      if (stance === 'defense') severity = 'all';
+      applyFilters();
+    });
+  });
+
+  sevBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      severity = btn.dataset.s;
+      if (severity !== 'all') stance = 'critical';
+      applyFilters();
+    });
+  });
+
+  filterReset.addEventListener('click', function () {
+    stance = 'all';
+    severity = 'all';
+    applyFilters();
+  });
+
+  sortBtn.addEventListener('click', function () {
+    asc = !asc;
+    applyOrder();
+  });
+
+  /* Interactive severity chart & legend */
+  document.querySelectorAll('[data-pick-sev]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      stance = 'critical';
+      severity = el.dataset.pickSev;
+      applyFilters();
+      var target = document.getElementById('archive');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  /* Interactive day chart */
+  document.querySelectorAll('[data-jump-day]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var id = el.dataset.jumpDay;
+      var target = document.getElementById(id);
+      if (!target) return;
+      if (target.classList.contains('hide')) {
+        stance = 'all';
+        severity = 'all';
+        applyFilters();
+      }
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  /* Ensure anchor jumps from highlights reveal hidden entries */
+  document.querySelectorAll('.jump-link').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var id = link.getAttribute('href').slice(1);
+      var target = document.getElementById(id);
+      if (target && target.classList.contains('hide')) {
+        stance = 'all';
+        severity = 'all';
+        applyFilters();
+      }
+    });
+  });
+
+  /* Theme toggle */
+  var themeBtn = document.getElementById('theme-toggle');
+  var themeLabel = document.getElementById('theme-label');
+
+  function syncThemeUI() {
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    themeLabel.textContent = isDark ? 'Light' : 'Dark';
+    themeBtn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+    var svg = themeBtn.querySelector('svg');
+    if (svg) {
+      svg.innerHTML = isDark
+        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    }
+  }
+
+  themeBtn.addEventListener('click', function () {
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var next = isDark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    syncThemeUI();
+  });
+
+  syncThemeUI();
+})();
+</script>
+</body>
+</html>
