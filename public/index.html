@@ -6,9 +6,19 @@
 <title>Taylor Otwell’s stance on PHP, from his recent posts on X</title>
 <meta name="description" content="From PHP only to not seeing PHP as the future. 18 statements critical of PHP, 5 defending Laravel PHP, each linked to the original post on X. 19 Aug – 8 Dec 2026.">
 <meta property="og:title" content="Taylor Otwell’s stance on PHP, from his recent posts on X">
-<meta property="og:description" content="18 statements critical of PHP, 5 defending Laravel PHP, each linked to the original post.">
+<meta property="og:description" content="From PHP only to not seeing PHP as the future. 18 statements critical of PHP, 5 defending Laravel PHP, each linked to the original post on X.">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://taylor-otwell-on-php.pages.dev/">
+<meta property="og:image" content="https://taylor-otwell-on-php.pages.dev/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Taylor Otwell’s stance on PHP — 18 critical of PHP (78%), 5 defend Laravel PHP (22%), 23 statements from 19 Aug to 8 Dec 2026.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Taylor Otwell’s stance on PHP, from his recent posts on X">
+<meta name="twitter:description" content="From PHP only to not seeing PHP as the future. 18 statements critical of PHP, 5 defending Laravel PHP, each linked to the original post on X.">
+<meta name="twitter:image" content="https://taylor-otwell-on-php.pages.dev/og-image.png">
+<link rel="canonical" href="https://taylor-otwell-on-php.pages.dev/">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -76,6 +86,34 @@
 
   --bar-bg: rgba(18, 18, 16, 0.9);
   --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121210;
+    --surface: #191916;
+    --surface-tint: #201F1B;
+    --surface-def: #141E19;
+    --ink: #EDEAE3;
+    --ink-2: #B7B2A8;
+    --ink-3: #837E75;
+    --rule: #282621;
+    --rule-strong: #3C3932;
+    --link: #7FA9F7;
+    --link-hover: #A8C4FA;
+
+    --crit: #E54D4D;
+    --def: #34B37E;
+    --def-border: #204535;
+
+    --s-veryharsh: #E5484D;
+    --s-harsh: #DF6B5F;
+    --s-pointed: #C98D74;
+    --s-mild: #7B6D63;
+
+    --bar-bg: rgba(18, 18, 16, 0.9);
+    --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.25);
+  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -2150,12 +2188,20 @@ button.dcol:hover {
     });
   });
 
-  /* Theme toggle */
+  /* Theme toggle (inherits system preference unless explicitly overridden) */
   var themeBtn = document.getElementById('theme-toggle');
   var themeLabel = document.getElementById('theme-label');
+  var darkMQ = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function isDarkActive() {
+    var explicit = document.documentElement.getAttribute('data-theme');
+    if (explicit === 'dark') return true;
+    if (explicit === 'light') return false;
+    return !!(darkMQ && darkMQ.matches);
+  }
 
   function syncThemeUI() {
-    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var isDark = isDarkActive();
     themeLabel.textContent = isDark ? 'Light' : 'Dark';
     themeBtn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
     var svg = themeBtn.querySelector('svg');
@@ -2167,12 +2213,15 @@ button.dcol:hover {
   }
 
   themeBtn.addEventListener('click', function () {
-    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    var next = isDark ? 'light' : 'dark';
+    var next = isDarkActive() ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch (e) {}
     syncThemeUI();
   });
+
+  if (darkMQ && darkMQ.addEventListener) {
+    darkMQ.addEventListener('change', syncThemeUI);
+  }
 
   syncThemeUI();
 })();
