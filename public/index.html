@@ -46,6 +46,8 @@
   --link-hover: #133875;
 
   --crit: #B3262B;
+  --crit-surface: #FBF1F0;
+  --crit-border: #E5C2BE;
   --def: #1D7550;
   --def-border: #C5DFD1;
 
@@ -76,6 +78,8 @@
   --link-hover: #A8C4FA;
 
   --crit: #E54D4D;
+  --crit-surface: #221515;
+  --crit-border: #4A2424;
   --def: #34B37E;
   --def-border: #204535;
 
@@ -103,6 +107,8 @@
     --link-hover: #A8C4FA;
 
     --crit: #E54D4D;
+    --crit-surface: #221515;
+    --crit-border: #4A2424;
     --def: #34B37E;
     --def-border: #204535;
 
@@ -1163,8 +1169,168 @@ button.dcol:hover {
   color: var(--ink-3);
 }
 
+/* Before the Shift (2019–2025 Baseline Context) */
+.before-section {
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.before-band {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 22px 26px 24px;
+  box-shadow: var(--shadow-subtle);
+}
+
+.before-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.before-badge {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  background: var(--surface-tint);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.before-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.before-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.before-card + .before-card {
+  padding-left: 24px;
+  border-left: 1px solid var(--rule);
+}
+
+.before-card blockquote {
+  margin: 0;
+  flex: 1;
+}
+
+.before-card blockquote p {
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.48;
+  color: var(--ink);
+  margin: 0;
+}
+
+.before-card blockquote p + p {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--rule);
+  font-size: 16.5px;
+  color: var(--ink-2);
+}
+
+/* Timeline Milestone Divider & Context Entry */
+.milestone {
+  display: grid;
+  grid-template-columns: 184px minmax(0, 680px);
+  gap: 36px;
+  padding: 20px 24px;
+  margin: 8px 0;
+  border-radius: 10px;
+  background: var(--crit-surface);
+  border: 1px solid var(--crit-border);
+  align-items: center;
+}
+.milestone.hide { display: none; }
+
+.milestone-rail {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--crit);
+  line-height: 1.5;
+}
+
+.milestone-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.milestone-title {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink);
+  margin: 0;
+}
+
+.milestone-desc {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  margin: 0;
+}
+
+.milestone-dir {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--crit);
+  margin-top: 4px;
+}
+
+.entry[data-severity="context"]::before {
+  background: transparent;
+  border-left: 2px dashed var(--ink-3);
+  width: 0;
+}
+
+.tone-label.is-context {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-3);
+}
+
+.day-count.is-context {
+  font-style: italic;
+}
+
 /* Responsive */
 @media (max-width: 860px) {
+  .before-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .before-card + .before-card {
+    padding-left: 0;
+    padding-top: 18px;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .milestone {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 18px 20px;
+  }
   .figures {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
@@ -1225,6 +1391,8 @@ button.dcol:hover {
   .excerpt-card { padding: 20px; }
   .excerpt-quote p { font-size: 17.5px; }
   .defense-band { padding: 20px; }
+  .before-band { padding: 20px; }
+  .before-card blockquote p { font-size: 17px; }
 
   .day-chart { gap: 3px; }
   .dgap { min-width: 58px; }
@@ -1405,6 +1573,70 @@ button.dcol:hover {
             </div>
             <span>Click a day to jump below</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="before-section" aria-labelledby="before-heading">
+      <div class="sec-head">
+        <p class="sec-kicker">Background · 2019–2025</p>
+        <h2 class="sec-title" id="before-heading">Before the shift <span class="sec-sub">Earlier framing of PHP’s future</span></h2>
+      </div>
+
+      <div class="before-band">
+        <div class="before-head">
+          <span>Selected earlier posts showing how Taylor Otwell previously spoke about PHP’s long-term future</span>
+          <span class="before-badge">Context only · excluded from Aug–Dec 2026 counts</span>
+        </div>
+
+        <div class="before-grid">
+          <article class="before-card">
+            <div class="excerpt-top">
+              <span class="tone-label is-defense"><i class="dot bg-defense"></i>Baseline</span>
+              <time class="excerpt-date" datetime="2019-07-24T22:18:00.000Z">25 Jul 2019</time>
+            </div>
+            <blockquote>
+              <p>With Vapor, I want people to be proud of PHP. This is the first serverless platform for any language with this feature set (assets, databases, cache, queues, mail) all integrated into one cohesive picture. Trying to do my part to make the next 25 years of PHP glorious.</p>
+            </blockquote>
+            <div class="excerpt-foot">
+              <div class="tags"><span class="tag">Laravel Vapor</span></div>
+              <div class="ext-links">
+                <a class="ext-link" href="https://x.com/taylorotwell/status/1154168986180997125" target="_blank" rel="noopener noreferrer">View on X ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="before-card">
+            <div class="excerpt-top">
+              <span class="tone-label is-defense"><i class="dot bg-defense"></i>Hiring post</span>
+              <time class="excerpt-date" datetime="2025-01-22T13:36:00.000Z">22 Jan 2025</time>
+            </div>
+            <blockquote>
+              <p>Come help us build the future of PHP and beyond.</p>
+            </blockquote>
+            <div class="excerpt-foot">
+              <div class="tags"></div>
+              <div class="ext-links">
+                <a class="ext-link" href="https://x.com/taylorotwell/status/1882059652265136620" target="_blank" rel="noopener noreferrer">View on X ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="before-card">
+            <div class="excerpt-top">
+              <span class="tone-label is-defense"><i class="dot bg-defense"></i>Hiring post</span>
+              <time class="excerpt-date" datetime="2025-01-27T22:16:00.000Z">27 Jan 2025</time>
+            </div>
+            <blockquote>
+              <p>We&#x27;re hiring for multiple positions here at Laravel. Come help us build the future of shipping PHP.</p>
+            </blockquote>
+            <div class="excerpt-foot">
+              <div class="tags"></div>
+              <div class="ext-links">
+                <a class="ext-link" href="https://x.com/taylorotwell/status/1884002542860001681" target="_blank" rel="noopener noreferrer">View on X ↗</a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -1912,6 +2144,15 @@ button.dcol:hover {
           </div>
         </section>
 
+        <div class="milestone" id="milestone-launch" role="separator" aria-label="Turning point: 1 December 2026, Laravel Rust and Laravel Go announced">
+          <div class="milestone-rail">Turning point<br>1 Dec 2026</div>
+          <div class="milestone-body">
+            <p class="milestone-title">Laravel Rust &amp; Laravel Go announced</p>
+            <p class="milestone-desc">Taylor publishes the open letter expanding Laravel beyond PHP into Rust and Go. Most of the critical statements follow this announcement.</p>
+            <span class="milestone-dir" id="milestone-dir">↑ After announcement (18 statements) · ↓ Before announcement (5 statements)</span>
+          </div>
+        </div>
+
         <section class="day" id="day-2026-11-30">
           <div class="day-rail">
             <h3 class="day-date">30 Nov 2026</h3>
@@ -1948,6 +2189,30 @@ button.dcol:hover {
               <div class="entry-foot">
                 <div class="tags"><span class="tag">excerpt</span></div>
                 <a class="ext-link" href="https://x.com/taylorotwell/status/2127469281327849819" target="_blank" rel="noopener noreferrer">View on X ↗</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="day" id="day-2026-10-03" data-context-day="true">
+          <div class="day-rail">
+            <h3 class="day-date">3 Oct 2026</h3>
+            <p class="day-weekday">Saturday</p>
+            <p class="day-count is-context">Context · not counted</p>
+          </div>
+          <div class="day-entries">
+            <article class="entry" data-stance="context" data-severity="context" id="p2106483889019474353">
+              <div class="entry-meta">
+                <span class="tone-label is-context">Context note</span>
+                <span class="meta-sep">·</span>
+                <time datetime="2026-10-03T19:37:00.000Z">21:37</time>
+              </div>
+              <blockquote class="entry-quote">
+                <p>me doing something in Rust in the midst of a 15 year run in PHP</p>
+              </blockquote>
+              <div class="entry-foot">
+                <div class="tags"><span class="tag">context</span><span class="tag">not counted</span></div>
+                <a class="ext-link" href="https://x.com/taylorotwell/status/2106483889019474353" target="_blank" rel="noopener noreferrer">View on X ↗</a>
               </div>
             </article>
           </div>
@@ -2031,7 +2296,7 @@ button.dcol:hover {
       </li>
       <li>
         <strong>A selection</strong>
-        Posts and replies since 1 Aug 2026 were reviewed and the statements about PHP kept. This is not every post he has made. Reply context is in the original thread. Times are Europe/Rome.
+        Posts and replies since 1 Aug 2026 were reviewed and the statements about PHP kept. Earlier 2019–2025 posts (“Before the shift”) and the 3 Oct 2026 Rust post are included strictly for context and excluded from the 23-statement tally. Reply context is in the original thread. Times are Europe/Rome.
       </li>
       <li>
         <strong>Editorial reading</strong>
@@ -2060,7 +2325,11 @@ button.dcol:hover {
   var filterSummary = document.getElementById('filter-summary');
   var filterReset = document.getElementById('filter-reset');
   var entries = Array.prototype.slice.call(document.querySelectorAll('#tl .entry'));
+  var countedEntries = entries.filter(function (e) { return e.dataset.stance !== 'context'; });
   var days = Array.prototype.slice.call(document.querySelectorAll('#tl .day'));
+  var tlItems = Array.prototype.slice.call(tl.children);
+  var milestone = document.getElementById('milestone-launch');
+  var milestoneDir = document.getElementById('milestone-dir');
   days.forEach(function (day) {
     day._origEntries = Array.prototype.slice.call(day.querySelectorAll('.day-entries .entry'));
   });
@@ -2078,11 +2347,17 @@ button.dcol:hover {
     });
 
     entries.forEach(function (el) {
-      var matchStance = stance === 'all' || el.dataset.stance === stance;
-      var matchSev = severity === 'all' || el.dataset.severity === severity;
-      var visible = matchStance && matchSev;
+      var isContext = el.dataset.stance === 'context';
+      var visible;
+      if (isContext) {
+        visible = stance === 'all' && severity === 'all';
+      } else {
+        var matchStance = stance === 'all' || el.dataset.stance === stance;
+        var matchSev = severity === 'all' || el.dataset.severity === severity;
+        visible = matchStance && matchSev;
+      }
       el.classList.toggle('hide', !visible);
-      if (visible) shown++;
+      if (visible && !isContext) shown++;
     });
 
     days.forEach(function (day) {
@@ -2102,21 +2377,40 @@ button.dcol:hover {
       }
     });
 
+    if (milestone) {
+      var children = Array.prototype.slice.call(tl.children);
+      var mIdx = children.indexOf(milestone);
+      var hasAbove = children.slice(0, mIdx).some(function (c) {
+        return c.classList.contains('day') && !c.classList.contains('hide');
+      });
+      var hasBelow = children.slice(mIdx + 1).some(function (c) {
+        return c.classList.contains('day') && !c.classList.contains('hide');
+      });
+      milestone.classList.toggle('hide', !(hasAbove && hasBelow));
+    }
+
     var isFiltered = stance !== 'all' || severity !== 'all';
     filterStatus.classList.toggle('show', isFiltered);
     if (isFiltered) {
-      filterSummary.textContent = 'Showing ' + shown + ' of ' + entries.length + ' statements';
+      filterSummary.textContent = 'Showing ' + shown + ' of ' + countedEntries.length + ' statements';
     }
   }
 
   function applyOrder() {
-    var orderedDays = asc ? days.slice().reverse() : days.slice();
-    orderedDays.forEach(function (day) {
-      tl.appendChild(day);
-      var container = day.querySelector('.day-entries');
-      var list = asc ? day._origEntries.slice().reverse() : day._origEntries.slice();
-      list.forEach(function (e) { container.appendChild(e); });
+    var orderedItems = asc ? tlItems.slice().reverse() : tlItems.slice();
+    orderedItems.forEach(function (item) {
+      tl.appendChild(item);
+      if (item.classList.contains('day')) {
+        var container = item.querySelector('.day-entries');
+        var list = asc ? item._origEntries.slice().reverse() : item._origEntries.slice();
+        list.forEach(function (e) { container.appendChild(e); });
+      }
     });
+    if (milestoneDir) {
+      milestoneDir.textContent = asc
+        ? '↑ Before announcement (5 statements) · ↓ After announcement (18 statements)'
+        : '↑ After announcement (18 statements) · ↓ Before announcement (5 statements)';
+    }
     applyFilters();
     sortLabel.textContent = asc ? '↑ Oldest first' : '↓ Newest first';
     orderSub.textContent = (asc ? 'Chronological (oldest first)' : 'Newest first') + ' · Europe/Rome times';
